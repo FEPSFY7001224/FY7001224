@@ -1,5 +1,457 @@
-<html>
-  <head>
-    <h2>URN  7001224  </h2>
-  </head>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Under Pressure: Pressure Hull Design for Deep-Sea Submersibles | URN 7001224</title>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --blue: #13406b;
+      --teal: #1b7a8c;
+      --ink: #1d2430;
+      --muted: #5b6573;
+      --line: #d7dde5;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --todo-bg: #fff8e1;
+      --todo-line: #e0a800;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ---------- Page header ---------- */
+    header.site {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--blue) 60%, var(--teal) 100%);
+      color: #fff;
+      padding: 2.2rem 1.25rem 2.6rem;
+    }
+    header.site .wrap { max-width: 860px; margin: 0 auto; }
+    header.site h2 {
+      margin: 0 0 1.4rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    header.site .module {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin: 0 0 0.6rem;
+    }
+    header.site h1 {
+      margin: 0 0 1rem;
+      font-size: 2.1rem;
+      line-height: 1.25;
+    }
+    header.site .meta {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* ---------- Main layout ---------- */
+    main {
+      max-width: 860px;
+      margin: -1.4rem auto 2rem;
+      background: var(--paper);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(11, 37, 69, 0.08);
+      padding: 2rem 2.4rem 2.6rem;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.5rem;
+      margin: 2.4rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+    h3 {
+      color: var(--blue);
+      font-size: 1.2rem;
+      margin: 1.8rem 0 0.6rem;
+      scroll-margin-top: 1rem;
+    }
+    p { margin: 0 0 1rem; }
+    a { color: var(--teal); }
+
+    /* ---------- Table of contents ---------- */
+    nav.toc {
+      background: var(--bg);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 1rem 1.4rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+    }
+    nav.toc h2 { margin-top: 0; border: none; font-size: 1.15rem; }
+    nav.toc ol { margin: 0; padding-left: 1.3rem; }
+    nav.toc li { margin: 0.2rem 0; }
+    nav.toc a { text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+
+    /* ---------- Abstract ---------- */
+    .abstract {
+      background: #eef5f7;
+      border-radius: 6px;
+      padding: 1rem 1.4rem;
+    }
+
+    /* ---------- Citations ---------- */
+    a.cite { text-decoration: none; border-bottom: 1px dotted var(--teal); }
+    a.cite:hover { background: #e3f2f4; }
+
+    /* ---------- Table ---------- */
+    figure { margin: 1.6rem 0; }
+    figcaption {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f7f9fb; }
+    tbody tr.failed td { background: #fdeeee; }
+
+    /* ---------- Presentation ---------- */
+    .presentation {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      background: var(--bg);
+    }
+    .presentation iframe { width: 100%; aspect-ratio: 16 / 10; border: 0; }
+
+    /* ---------- References ---------- */
+    ol.refs { padding-left: 0; list-style: none; }
+    ol.refs li {
+      margin: 0 0 0.9rem;
+      padding: 0.3rem 0.6rem 0.3rem 2rem;
+      text-indent: -1.4rem;
+      border-radius: 4px;
+      scroll-margin-top: 1rem;
+      overflow-wrap: anywhere;
+    }
+    ol.refs li:target { background: #fff3c4; }
+
+    /* ---------- Placeholders: DELETE each one when your own text is in ---------- */
+    .todo {
+      background: var(--todo-bg);
+      border: 2px dashed var(--todo-line);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin: 0 0 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      color: #5a4300;
+    }
+    .todo ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 1rem 2rem;
+    }
+    .back-top { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      header.site h1 { font-size: 1.6rem; }
+      main { padding: 1.4rem 1.1rem 2rem; border-radius: 0; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- ===== A. WEBPAGE HEADER (check against Worksheet H1-H3) ===== -->
+  <header class="site">
+    <div class="wrap">
+      <h2>URN 7001224</h2>
+      <p class="module">ENG0018 Conference Project &middot; Mechanical Engineering &middot; University of Surrey</p>
+      <!-- ===== B. ARTICLE TITLE ===== -->
+      <h1>Under Pressure: Why Pressure Hull Design Decides Whether Deep-Sea Submersibles Survive</h1>
+      <p class="meta">
+        <!-- TIMESTAMP (Lab H3): updates automatically every time you commit this file -->
+        Last updated: <span id="timestamp"></span>
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== C. TABLE OF CONTENTS ===== -->
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#introduction">1. Introduction</a></li>
+        <li><a href="#load">2. The Load and Why Spheres Are Used</a></li>
+        <li><a href="#failure">3. How Pressure Hulls Fail</a></li>
+        <li><a href="#materials">4. Choosing the Material</a></li>
+        <li><a href="#testing">5. Testing and Certification</a></li>
+        <li><a href="#titan">6. Case Study: The Titan Implosion</a></li>
+        <li><a href="#conclusion">7. Conclusion</a></li>
+        <li><a href="#presentation">Presentation</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== D. ABSTRACT (max 150 words, NOT counted in the 800-1,000) ===== -->
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="abstract">
+        <div class="todo">
+          <strong>[Write your abstract here, max 150 words. Write it LAST.]</strong>
+          <ul>
+            <li>Cover: the problem (extreme pressure), why spheres and titanium are used, how hulls fail (buckling, imperfections), the role of testing and certification, the Titan lesson, and your conclusion.</li>
+            <li>It must make sense on its own, without the article.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== E. MAIN ARTICLE (800-1,000 words incl. headings, table, citations) ===== -->
+    <article>
+
+      <section id="introduction">
+        <h2>1. Introduction</h2>
+        <div class="todo">
+          <strong>[Write your introduction here, about 110 words.]</strong>
+          <ul>
+            <li>Pressure rises by one atmosphere for every 10.06 m of depth: cite <a class="cite" href="#ref-noaa2026">(NOAA, 2026)</a>.</li>
+            <li><em>Limiting Factor</em>'s hull was designed for 1,127 bar at full ocean depth: cite <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>.</li>
+            <li>Your argument: the pressure hull is the one component that keeps the crew alive; other systems can fail safely, the hull cannot.</li>
+            <li>End with the article's focus: what makes a hull safe at depth, and what Titan's failure teaches.</li>
+          </ul>
+        </div>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="load">
+        <h2>2. The Load and Why Spheres Are Used</h2>
+        <div class="todo">
+          <strong>[Write this section here, about 120 words.]</strong>
+          <ul>
+            <li>Your own calculation (say that it is yours): p = &rho;gh, with &rho; &asymp; 1,025 kg/m&sup3;, g = 9.81 m/s&sup2;, h = 10,925 m. Show the working in one line.</li>
+            <li>The sphere best resists external pressure but is less efficient for fitting crew and equipment than a cylinder: cite <a class="cite" href="#ref-cho2020">(Cho et al., 2020)</a>.</li>
+            <li>Explain the membrane stress in a thin sphere, &sigma; = pR/2t, compared with the hoop stress in a cylinder (check against your notes).</li>
+            <li>Optional: insert your Excel chart of pressure against depth here as <em>Figure 1</em> (see the comment below).</li>
+          </ul>
+        </div>
+        <!--
+          OPTIONAL FIGURE 1: upload your chart image to the repo (Add file > Upload files),
+          then replace this comment with:
+          <figure>
+            <img src="figure1.png" alt="Line graph of pressure against depth from 0 to 11,000 m" style="max-width:100%">
+            <figcaption>Figure 1. Hydrostatic pressure against depth, calculated with p = &rho;gh. Depths from NTSB (2025), WHOI (2012) and DNV (2019).</figcaption>
+          </figure>
+        -->
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="failure">
+        <h2>3. How Pressure Hulls Fail</h2>
+        <div class="todo">
+          <strong>[Write this section here, about 140 words.]</strong>
+          <ul>
+            <li>Classical buckling theory for a perfect shell overestimates strength; the perfect model predicted about 33% above the tested collapse pressure; welding residual stress cut capacity by 6 to 15% and imperfections by up to 18%: cite <a class="cite" href="#ref-cho2020">(Cho et al., 2020)</a>.</li>
+            <li>Classification rules for minimum sphere thickness differ significantly between societies: cite <a class="cite" href="#ref-pan2010">(Pan and Cui, 2010)</a>.</li>
+            <li>Your argument: under external pressure the danger is buckling, which is very sensitive to small shape errors, so the real hull is weaker than the calculated one. That is why safety factors and testing matter.</li>
+          </ul>
+        </div>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="materials">
+        <h2>4. Choosing the Material</h2>
+        <div class="todo">
+          <strong>[Write this section here, about 140 words, and refer to Table 1 in your text, e.g. "As Table 1 shows...".]</strong>
+          <ul>
+            <li>Steel is the most common hull material, titanium is increasingly used for its higher specific strength, and fibre composites are light and corrosion-resistant: cite <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>.</li>
+            <li>Composite hulls can fail by delamination as well as buckling; theory can overpredict their buckling load by about 50%: cite <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>.</li>
+            <li>Your argument: titanium behaves predictably and can be inspected with established methods; composites save weight but bring failure modes that are harder to predict and detect.</li>
+          </ul>
+        </div>
+
+        <!-- ===== F. TABLE 1 (counts towards the word limit) ===== -->
+        <figure id="table1">
+          <figcaption><strong>Table 1.</strong> Pressure hull design of four crewed submersibles. Sources: <a class="cite" href="#ref-whoi2012">WHOI (2012)</a>; <a class="cite" href="#ref-dnv2019">DNV (2019)</a>; <a class="cite" href="#ref-cas2025">CAS (2025)</a>; <a class="cite" href="#ref-ntsb2025">NTSB (2025)</a>.</figcaption>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Submersible</th>
+                  <th>Hull</th>
+                  <th>Depth</th>
+                  <th>Independently certified?</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><em>Alvin</em> (US)</td>
+                  <td>Titanium sphere, 3 in thick</td>
+                  <td>Rated 6,500 m; proof-tested to 8,000 m</td>
+                  <td>Proof-tested (certifier not named in source)</td>
+                  <td>In service</td>
+                </tr>
+                <tr>
+                  <td><em>Limiting Factor</em></td>
+                  <td>Titanium hull</td>
+                  <td>10,925 m reached (2019)</td>
+                  <td>Yes, DNV GL</td>
+                  <td>Repeated full-depth dives</td>
+                </tr>
+                <tr>
+                  <td><em>Fendouzhe</em> (China)</td>
+                  <td>Not in source</td>
+                  <td>10,909 m reached (2020)</td>
+                  <td>Not in source</td>
+                  <td>In service</td>
+                </tr>
+                <tr class="failed">
+                  <td><em>Titan</em></td>
+                  <td>Carbon-fibre cylinder about 5 in thick, titanium ends</td>
+                  <td>Rated 4,000 m by its maker</td>
+                  <td>No</td>
+                  <td>Imploded June 2023</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="testing">
+        <h2>5. Testing and Certification</h2>
+        <div class="todo">
+          <strong>[Write this section here, about 120 words.]</strong>
+          <ul>
+            <li><em>Alvin</em>'s 3-inch titanium sphere was proof-tested to the pressure at 8,000 m, 24% beyond its 6,500 m rating: cite <a class="cite" href="#ref-whoi2012">(WHOI, 2012)</a>.</li>
+            <li><em>Limiting Factor</em> was designed, tested and certified to DNV GL rules, with every pressure-exposed part tested, and reached 10,925 m: cite <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>.</li>
+            <li>Your argument: testing beyond rated depth plus independent review by a classification society closes the gap between the calculated hull and the real one.</li>
+          </ul>
+        </div>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="titan">
+        <h2>6. Case Study: The Titan Implosion</h2>
+        <div class="todo">
+          <strong>[Write this section here, about 170 words.]</strong>
+          <ul>
+            <li>Carbon-fibre cylinder about 127 mm thick with titanium ends, rated by OceanGate to 4,000 m, never classed: cite <a class="cite" href="#ref-ntsb2025">(NTSB, 2025)</a>.</li>
+            <li>The "loud bang" on dive 80 in 2022 and the hull monitoring data were not acted on; delamination led to local buckling and implosion in June 2023, killing five people: cite <a class="cite" href="#ref-ntsb2025">(NTSB, 2025</a>; <a class="cite" href="#ref-uscg2025">USCG, 2025)</a>.</li>
+            <li>Your argument: Titan broke the principles of Sections 2 to 5 (cylinder not sphere, composite in compression, no certification, accumulated hidden damage). Be fair: investigators blame the engineering <em>process</em>, not composites as such.</li>
+          </ul>
+        </div>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+      <section id="conclusion">
+        <h2>7. Conclusion</h2>
+        <div class="todo">
+          <strong>[Write your conclusion here, about 70 words.]</strong>
+          <ul>
+            <li>Answer the title's claim directly: full ocean depth has been reached repeatedly with conservatively designed, tested and certified titanium hulls.</li>
+            <li>Titan shows that the process of design, testing and independent review matters as much as the material.</li>
+            <li>No new sources or facts here.</li>
+          </ul>
+        </div>
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+
+    </article>
+
+    <!-- ===== I. PRESENTATION WITH AUDIO (follow Worksheet H4) ===== -->
+    <section id="presentation">
+      <h2>Presentation</h2>
+      <div class="presentation">
+        <div class="todo" style="text-align:left">
+          <strong>[Add your PowerPoint with audio here, following Worksheet H4.]</strong>
+          <ul>
+            <li>If H4 says to upload the file to GitHub: upload it (Add file &gt; Upload files), then replace this box with a link such as
+              <code>&lt;a href="presentation.pptx"&gt;Download the presentation (PowerPoint with audio)&lt;/a&gt;</code>.</li>
+            <li>If H4 says to embed it from OneDrive or SharePoint: paste the embed code it gives you (an <code>&lt;iframe&gt;</code>) in place of this box.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== G + H. REFERENCES (Harvard, Cite Them Right). Each entry links to the source. ===== -->
+    <!-- Only keep the sources you actually cite in your article. Delete any you don't use. -->
+    <section id="references">
+      <h2>References</h2>
+      <ol class="refs">
+        <li id="ref-cas2025">Chinese Academy of Sciences (2025) <em>HOV Fendouzhe</em>. Available at: <a href="https://lssf.cas.cn/en/facilities/ese/hov/equipment/202506/t20250611_5072549.html" target="_blank" rel="noopener">https://lssf.cas.cn/en/facilities/ese/hov/equipment/202506/t20250611_5072549.html</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-cho2020">Cho, S.-R., Muttaqie, T., Lee, S.H., Paek, J. and Sohn, J.M. (2020) &lsquo;Ultimate strength assessment of steel-welded hemispheres under external hydrostatic pressure&rsquo;, <em>Journal of Marine Science and Application</em>, 19, pp. 615&ndash;633. Available at: <a href="https://doi.org/10.1007/s11804-020-00178-8" target="_blank" rel="noopener">https://doi.org/10.1007/s11804-020-00178-8</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-dnv2019">DNV (2019) <em>Dive to the ultimate abyss</em>. 19 December. Available at: <a href="https://www.dnv.com/expert-story/maritime-impact/Dive-to-the-ultimate-abyss.html" target="_blank" rel="noopener">https://www.dnv.com/expert-story/maritime-impact/Dive-to-the-ultimate-abyss.html</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-li2022">Li, Y., Yu, C., Wang, W., Li, H. and Jiang, X. (2022) &lsquo;A review on structural failure of composite pressure hulls in deep sea&rsquo;, <em>Journal of Marine Science and Engineering</em>, 10(10), 1456. Available at: <a href="https://doi.org/10.3390/jmse10101456" target="_blank" rel="noopener">https://doi.org/10.3390/jmse10101456</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-noaa2026">National Oceanic and Atmospheric Administration (2026) <em>How does pressure change with ocean depth?</em> Available at: <a href="https://oceanservice.noaa.gov/facts/pressure.html" target="_blank" rel="noopener">https://oceanservice.noaa.gov/facts/pressure.html</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-ntsb2025">National Transportation Safety Board (2025) <em>Hull failure and implosion of submersible Titan, North Atlantic Ocean, 370 nautical miles southeast of St. John&rsquo;s, Newfoundland and Labrador, Canada, June 18, 2023</em>. Marine Investigation Report NTSB/MIR-25/36. Washington, DC: NTSB. Available at: <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2536.pdf" target="_blank" rel="noopener">https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2536.pdf</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-pan2010">Pan, B. and Cui, W. (2010) &lsquo;An overview of buckling and ultimate strength of spherical pressure hull under external pressure&rsquo;, <em>Marine Structures</em>, 23(3), pp. 227&ndash;240. Available at: <a href="https://doi.org/10.1016/j.marstruc.2010.07.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.marstruc.2010.07.005</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-uscg2025">United States Coast Guard (2025) <em>Coast Guard Marine Board of Investigation releases report on Titan submersible</em>. 5 August. Available at: <a href="https://www.news.uscg.mil/Press-Releases/Article/4265651/coast-guard-marine-board-of-investigation-releases-report-on-titan-submersible/" target="_blank" rel="noopener">https://www.news.uscg.mil/Press-Releases/Article/4265651/coast-guard-marine-board-of-investigation-releases-report-on-titan-submersible/</a> (Accessed: 13 December 2026).</li>
+
+        <li id="ref-whoi2012">Woods Hole Oceanographic Institution (2012) <em>Pressure testing of new Alvin personnel sphere successful</em>. 27 June. Available at: <a href="https://www.whoi.edu/press-room/news-release/alvinsphere/" target="_blank" rel="noopener">https://www.whoi.edu/press-room/news-release/alvinsphere/</a> (Accessed: 13 December 2026).</li>
+      </ol>
+      <p class="back-top"><a href="#top">Back to top</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    URN 7001224 &middot; ENG0018 Conference Project &middot; Last updated: <span id="timestamp-footer"></span>
+  </footer>
+
+  <!-- Timestamp script (Lab H3): shows when this page was last changed. -->
+  <script>
+    var updated = new Date(document.lastModified);
+    var text = updated.toLocaleString("en-GB", {
+      day: "numeric", month: "long", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+    document.getElementById("timestamp").textContent = text;
+    document.getElementById("timestamp-footer").textContent = text;
+  </script>
+
+</body>
 </html>
