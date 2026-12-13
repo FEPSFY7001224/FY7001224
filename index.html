@@ -174,6 +174,17 @@
     }
     .todo ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 
+    #pressure-chart { width: 100%; height: 380px; }
+    .wordcount {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      margin: 1rem 0 0;
+    }
+    video { max-width: 100%; height: auto; }
+
     /* ---------- Footer ---------- */
     footer {
       text-align: center;
@@ -190,6 +201,8 @@
       main { padding: 1.4rem 1.1rem 2rem; border-radius: 0; }
     }
   </style>
+  <!-- Google Charts loader (Worksheet H3) -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 
 <body id="top">
@@ -227,17 +240,14 @@
       </ol>
     </nav>
 
+    <!-- Word count (Worksheet H3): calculated by JavaScript below -->
+    <p class="wordcount" id="wordcount">Word count: calculating&hellip;</p>
+
     <!-- ===== D. ABSTRACT (max 150 words, NOT counted in the 800-1,000) ===== -->
     <section id="abstract">
       <h2>Abstract</h2>
       <div class="abstract">
-        <div class="todo">
-          <strong>[Write your abstract here, max 150 words. Write it LAST.]</strong>
-          <ul>
-            <li>Cover: the problem (extreme pressure), why spheres and titanium are used, how hulls fail (buckling, imperfections), the role of testing and certification, the Titan lesson, and your conclusion.</li>
-            <li>It must make sense on its own, without the article.</li>
-          </ul>
-        </div>
+        <p>At full ocean depth, a submersible&rsquo;s pressure hull must withstand over 1,100 times the pressure at the surface, and its failure is fatal. This article examines what makes a hull safe at depth, considering its shape, material, testing and certification. Spheres spread pressure evenly, but hulls usually fail by buckling, and small imperfections can make a real hull much weaker than calculations predict. Materials such as titanium and carbon-fibre composite behave differently under pressure, so hulls must be proof-tested beyond their rated depth and independently certified. The 2023 Titan implosion shows the consequences of neglecting these steps: investigators attributed the failure to OceanGate&rsquo;s engineering process rather than to carbon fibre itself. The article concludes that a hull can only be trusted when every stage of design and verification is followed.</p>
       </div>
     </section>
 
@@ -246,63 +256,30 @@
 
       <section id="introduction">
         <h2>1. Introduction</h2>
-        <div class="todo">
-          <strong>[Write your introduction here, about 110 words.]</strong>
-          <ul>
-            <li>Pressure rises by one atmosphere for every 10.06 m of depth: cite <a class="cite" href="#ref-noaa2026">(NOAA, 2026)</a>.</li>
-            <li><em>Limiting Factor</em>'s hull was designed for 1,127 bar at full ocean depth: cite <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>.</li>
-            <li>Your argument: the pressure hull is the one component that keeps the crew alive; other systems can fail safely, the hull cannot.</li>
-            <li>End with the article's focus: what makes a hull safe at depth, and what Titan's failure teaches.</li>
-          </ul>
-        </div>
+        <p>The deep ocean is one of the most hostile environments on Earth, because water pressure increases by roughly one atmosphere for every 10 metres of depth <a class="cite" href="#ref-noaa2026">(NOAA, 2026)</a>. At full ocean depth, about 11,000 metres down in the Challenger Deep, a submersible&rsquo;s hull must withstand around 1,127 bar, more than 1,100 times the pressure at the surface <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>. While many systems on a submersible, such as the navigation system, thrusters or lights, can fail without endangering the crew, the pressure hull cannot: if it fails, the surrounding water crushes it inwards in a fraction of a second, an event known as an implosion, leaving the crew no time to escape. This article examines how pressure hulls are designed to survive the deep, through their shape, material and testing, and uses the 2023 Titan implosion as a case study to show what can go wrong when those design rules are not followed.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="load">
         <h2>2. The Load and Why Spheres Are Used</h2>
-        <div class="todo">
-          <strong>[Write this section here, about 120 words.]</strong>
-          <ul>
-            <li>Your own calculation (say that it is yours): p = &rho;gh, with &rho; &asymp; 1,025 kg/m&sup3;, g = 9.81 m/s&sup2;, h = 10,925 m. Show the working in one line.</li>
-            <li>The sphere best resists external pressure but is less efficient for fitting crew and equipment than a cylinder: cite <a class="cite" href="#ref-cho2020">(Cho et al., 2020)</a>.</li>
-            <li>Explain the membrane stress in a thin sphere, &sigma; = pR/2t, compared with the hoop stress in a cylinder (check against your notes).</li>
-            <li>Optional: insert your Excel chart of pressure against depth here as <em>Figure 1</em> (see the comment below).</li>
-          </ul>
-        </div>
-        <!--
-          OPTIONAL FIGURE 1: upload your chart image to the repo (Add file > Upload files),
-          then replace this comment with:
-          <figure>
-            <img src="figure1.png" alt="Line graph of pressure against depth from 0 to 11,000 m" style="max-width:100%">
-            <figcaption>Figure 1. Hydrostatic pressure against depth, calculated with p = &rho;gh. Depths from NTSB (2025), WHOI (2012) and DNV (2019).</figcaption>
-          </figure>
-        -->
+        <p>Using p = &rho;gh (&rho; &asymp; 1,025 kg/m&sup3;, g = 9.81 m/s&sup2;, h = 10,925 m), I calculated that the water pressure at the bottom of the Challenger Deep is about 1.10 &times; 10<sup>8</sup> Pa, or roughly 1,099 bar. This is slightly lower than the 1,127 bar that <em>Limiting Factor</em>&rsquo;s hull was designed for, because engineers deliberately design for more than the expected load in case of the unexpected, such as a small flaw in the metal or a slightly deeper dive; this extra capacity is known as a safety margin <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>. Most deep-diving hulls are spheres, because a sphere spreads the pressure evenly over its whole surface, so there is no weak point. However, the downside is that a sphere is an awkward shape in which to fit crew and equipment <a class="cite" href="#ref-cho2020">(Cho et al., 2020)</a>. For a thin-walled sphere, the stress in the wall is given by &sigma; = pR/2t, which shows that a larger sphere experiences more stress in its wall, while a thicker wall experiences less; a deeper dive therefore requires either a smaller sphere or a thicker wall.</p>
+        <!-- ===== FIGURE 1: Google Charts line chart (Worksheet H3) ===== -->
+        <figure id="figure1">
+          <div id="pressure-chart" class="no-count" role="img" aria-label="Line chart of hydrostatic pressure in bar against depth from 0 to 11,000 m"></div>
+          <figcaption><strong>Figure 1.</strong> Calculated pressure against depth.</figcaption>
+        </figure>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="failure">
         <h2>3. How Pressure Hulls Fail</h2>
-        <div class="todo">
-          <strong>[Write this section here, about 140 words.]</strong>
-          <ul>
-            <li>Classical buckling theory for a perfect shell overestimates strength; the perfect model predicted about 33% above the tested collapse pressure; welding residual stress cut capacity by 6 to 15% and imperfections by up to 18%: cite <a class="cite" href="#ref-cho2020">(Cho et al., 2020)</a>.</li>
-            <li>Classification rules for minimum sphere thickness differ significantly between societies: cite <a class="cite" href="#ref-pan2010">(Pan and Cui, 2010)</a>.</li>
-            <li>Your argument: under external pressure the danger is buckling, which is very sensitive to small shape errors, so the real hull is weaker than the calculated one. That is why safety factors and testing matter.</li>
-          </ul>
-        </div>
+        <p>Under external pressure, a hull usually fails by buckling rather than by the metal crushing, which means the wall suddenly dents inwards and collapses, like an empty drink can being stepped on. Buckling is very sensitive to tiny imperfections, so a slight dent, an uneven weld or a wall that is not perfectly round can make the hull much weaker than calculations predict. A study by <a class="cite" href="#ref-cho2020">Cho et al. (2020)</a> found that the calculation for a perfectly shaped hull predicted a collapse pressure about 33% higher than the tested hulls actually achieved, with welding stresses reducing strength by 6 to 15% and shape imperfections by up to 18%. This shows that a real hull can be significantly weaker than calculations predict, which is why engineers use safety margins and physical testing rather than relying on calculations alone.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="materials">
         <h2>4. Choosing the Material</h2>
-        <div class="todo">
-          <strong>[Write this section here, about 140 words, and refer to Table 1 in your text, e.g. "As Table 1 shows...".]</strong>
-          <ul>
-            <li>Steel is the most common hull material, titanium is increasingly used for its higher specific strength, and fibre composites are light and corrosion-resistant: cite <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>.</li>
-            <li>Composite hulls can fail by delamination as well as buckling; theory can overpredict their buckling load by about 50%: cite <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>.</li>
-            <li>Your argument: titanium behaves predictably and can be inspected with established methods; composites save weight but bring failure modes that are harder to predict and detect.</li>
-          </ul>
-        </div>
+        <p>The three main materials used for pressure hulls are steel, titanium and carbon-fibre composite, each with different advantages <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>. Steel is the most common; it is strong and well understood, but heavy. Titanium is stronger for its weight than steel, which is why <em>Alvin</em> and <em>Limiting Factor</em> use it. Carbon-fibre composite is very light and does not rust, but it can fail in additional ways: it can delaminate, meaning its internal layers peel apart, and theory can overestimate its buckling strength by about 50% <a class="cite" href="#ref-li2022">(Li et al., 2022)</a>.</p>
 
         <!-- ===== F. TABLE 1 (counts towards the word limit) ===== -->
         <figure id="table1">
@@ -351,45 +328,25 @@
             </table>
           </div>
         </figure>
+        <p>As Table 1 shows, the hulls that have survived full-depth dives are made of titanium, while Titan used a carbon-fibre composite. This suggests that titanium is proven and predictable at depth, whereas composites bring failure modes that are harder to predict and detect.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="testing">
         <h2>5. Testing and Certification</h2>
-        <div class="todo">
-          <strong>[Write this section here, about 120 words.]</strong>
-          <ul>
-            <li><em>Alvin</em>'s 3-inch titanium sphere was proof-tested to the pressure at 8,000 m, 24% beyond its 6,500 m rating: cite <a class="cite" href="#ref-whoi2012">(WHOI, 2012)</a>.</li>
-            <li><em>Limiting Factor</em> was designed, tested and certified to DNV GL rules, with every pressure-exposed part tested, and reached 10,925 m: cite <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>.</li>
-            <li>Your argument: testing beyond rated depth plus independent review by a classification society closes the gap between the calculated hull and the real one.</li>
-          </ul>
-        </div>
+        <p>Because real hulls can be weaker than calculations predict, engineers use two methods to make sure a hull is safe: proof-testing and independent certification. For example, <em>Alvin</em>&rsquo;s titanium sphere is rated for 6,500 m but was proof-tested to the pressure at 8,000 m, 24% beyond its rating <a class="cite" href="#ref-whoi2012">(WHOI, 2012)</a>. Similarly, <em>Limiting Factor</em> was designed, tested and certified to DNV GL rules, with every pressure-exposed part tested, before it reached 10,925 m <a class="cite" href="#ref-dnv2019">(DNV, 2019)</a>. Together, proof-testing and independent certification close the gap between the expected strength predicted by calculations and the actual strength of the real hull.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="titan">
         <h2>6. Case Study: The Titan Implosion</h2>
-        <div class="todo">
-          <strong>[Write this section here, about 170 words.]</strong>
-          <ul>
-            <li>Carbon-fibre cylinder about 127 mm thick with titanium ends, rated by OceanGate to 4,000 m, never classed: cite <a class="cite" href="#ref-ntsb2025">(NTSB, 2025)</a>.</li>
-            <li>The "loud bang" on dive 80 in 2022 and the hull monitoring data were not acted on; delamination led to local buckling and implosion in June 2023, killing five people: cite <a class="cite" href="#ref-ntsb2025">(NTSB, 2025</a>; <a class="cite" href="#ref-uscg2025">USCG, 2025)</a>.</li>
-            <li>Your argument: Titan broke the principles of Sections 2 to 5 (cylinder not sphere, composite in compression, no certification, accumulated hidden damage). Be fair: investigators blame the engineering <em>process</em>, not composites as such.</li>
-          </ul>
-        </div>
+        <p>Titan&rsquo;s hull was a carbon-fibre cylinder about 127 mm thick with titanium ends, rated by OceanGate to 4,000 m but never independently certified <a class="cite" href="#ref-ntsb2025">(NTSB, 2025)</a>. During its 80th dive in 2022, the crew heard a loud bang and the hull monitoring data showed changes, but neither was properly investigated. In June 2023, delamination caused the hull to buckle and then implode, killing five people <a class="cite" href="#ref-ntsb2025">(NTSB, 2025</a>; <a class="cite" href="#ref-uscg2025">USCG, 2025)</a>. Titan broke the principles discussed earlier: it used a cylinder instead of a sphere, a carbon-fibre composite instead of titanium, and it was never independently certified. However, investigators blamed OceanGate&rsquo;s engineering process rather than carbon fibre itself <a class="cite" href="#ref-ntsb2025">(NTSB, 2025)</a>.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
       <section id="conclusion">
         <h2>7. Conclusion</h2>
-        <div class="todo">
-          <strong>[Write your conclusion here, about 70 words.]</strong>
-          <ul>
-            <li>Answer the title's claim directly: full ocean depth has been reached repeatedly with conservatively designed, tested and certified titanium hulls.</li>
-            <li>Titan shows that the process of design, testing and independent review matters as much as the material.</li>
-            <li>No new sources or facts here.</li>
-          </ul>
-        </div>
+        <p>A pressure hull can only be trusted at depth if it combines a suitable shape, a proven material, and thorough testing and certification. The Titan implosion shows what can happen when engineers skip those steps, even when using innovative new materials.</p>
         <p class="back-top"><a href="#top">Back to top</a></p>
       </section>
 
@@ -399,19 +356,15 @@
     <section id="presentation">
       <h2>Presentation</h2>
       <div class="presentation">
-        <div class="todo" style="text-align:left">
-          <strong>[Add your PowerPoint with audio here, following Worksheet H4.]</strong>
-          <ul>
-            <li>If H4 says to upload the file to GitHub: upload it (Add file &gt; Upload files), then replace this box with a link such as
-              <code>&lt;a href="presentation.pptx"&gt;Download the presentation (PowerPoint with audio)&lt;/a&gt;</code>.</li>
-            <li>If H4 says to embed it from OneDrive or SharePoint: paste the embed code it gives you (an <code>&lt;iframe&gt;</code>) in place of this box.</li>
-          </ul>
-        </div>
+        <!-- Presentation with audio (Worksheet H4). Upload "ENG0018 Presentation.mp4" to the repo. -->
+        <video width="800" height="450" controls>
+          <source src="ENG0018 Presentation.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
       </div>
     </section>
 
     <!-- ===== G + H. REFERENCES (Harvard, Cite Them Right). Each entry links to the source. ===== -->
-    <!-- Only keep the sources you actually cite in your article. Delete any you don't use. -->
     <section id="references">
       <h2>References</h2>
       <ol class="refs">
@@ -427,7 +380,6 @@
 
         <li id="ref-ntsb2025">National Transportation Safety Board (2025) <em>Hull failure and implosion of submersible Titan, North Atlantic Ocean, 370 nautical miles southeast of St. John&rsquo;s, Newfoundland and Labrador, Canada, June 18, 2023</em>. Marine Investigation Report NTSB/MIR-25/36. Washington, DC: NTSB. Available at: <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2536.pdf" target="_blank" rel="noopener">https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2536.pdf</a> (Accessed: 13 December 2026).</li>
 
-        <li id="ref-pan2010">Pan, B. and Cui, W. (2010) &lsquo;An overview of buckling and ultimate strength of spherical pressure hull under external pressure&rsquo;, <em>Marine Structures</em>, 23(3), pp. 227&ndash;240. Available at: <a href="https://doi.org/10.1016/j.marstruc.2010.07.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.marstruc.2010.07.005</a> (Accessed: 13 December 2026).</li>
 
         <li id="ref-uscg2025">United States Coast Guard (2025) <em>Coast Guard Marine Board of Investigation releases report on Titan submersible</em>. 5 August. Available at: <a href="https://www.news.uscg.mil/Press-Releases/Article/4265651/coast-guard-marine-board-of-investigation-releases-report-on-titan-submersible/" target="_blank" rel="noopener">https://www.news.uscg.mil/Press-Releases/Article/4265651/coast-guard-marine-board-of-investigation-releases-report-on-titan-submersible/</a> (Accessed: 13 December 2026).</li>
 
@@ -451,6 +403,114 @@
     });
     document.getElementById("timestamp").textContent = text;
     document.getElementById("timestamp-footer").textContent = text;
+  </script>
+
+  <!-- Figure 1 chart (Worksheet H3): p = rho * g * h, converted to bar.
+       Written in simple JavaScript with error checks, so the page still works
+       if Google's chart script cannot load. -->
+  <script>
+    var chartReady = false;
+
+    function showChartMessage(text) {
+      var box = document.getElementById("pressure-chart");
+      if (box) {
+        box.style.height = "auto";
+        box.innerHTML = "<p style=\"font-family: Arial, sans-serif; font-size: 0.9rem; color: #5b6573;\">" + text + "</p>";
+      }
+    }
+
+    function drawPressureChart() {
+      try {
+        var rho = 1025;
+        var g = 9.81;
+        var depths = [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000,
+                      6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 10500, 10925, 11000];
+        var labels = {};
+        labels[4000] = "Titan rating (4,000 m)";
+        labels[6500] = "Alvin rating (6,500 m)";
+        labels[10925] = "Challenger Deep (10,925 m)";
+
+        var data = new google.visualization.DataTable();
+        data.addColumn("number", "Depth (m)");
+        data.addColumn("number", "Pressure (bar)");
+        data.addColumn({ type: "string", role: "annotation" });
+        data.addColumn({ type: "string", role: "style" });
+
+        for (var i = 0; i < depths.length; i++) {
+          var d = depths[i];
+          var bar = Math.round(rho * g * d / 100000);
+          var label = labels[d] ? labels[d] : null;
+          var style = labels[d] ? "point { size: 7; fill-color: #c0392b; }" : null;
+          data.addRow([d, bar, label, style]);
+        }
+
+        var options = {
+          hAxis: { title: "Depth (m)", format: "#,###", viewWindow: { min: 0, max: 11000 } },
+          vAxis: { title: "Pressure (bar)", format: "#,###", viewWindow: { min: 0 } },
+          legend: "none",
+          colors: ["#13406b"],
+          lineWidth: 3,
+          annotations: { style: "point", textStyle: { fontSize: 12, color: "#1d2430" } },
+          chartArea: { left: 70, right: 20, top: 30, bottom: 60 }
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById("pressure-chart"));
+        chart.draw(data, options);
+        chartReady = true;
+      } catch (e) {
+        showChartMessage("Figure 1 could not be displayed. Please reload the page.");
+      }
+    }
+
+    try {
+      if (typeof google !== "undefined" && google.charts) {
+        google.charts.load("current", { packages: ["corechart"] });
+        google.charts.setOnLoadCallback(drawPressureChart);
+      } else {
+        showChartMessage("Figure 1 could not be displayed because the chart library did not load. Please reload the page.");
+      }
+    } catch (e) {
+      showChartMessage("Figure 1 could not be displayed. Please reload the page.");
+    }
+
+    // Redraw on resize only once the chart has drawn successfully.
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (!chartReady) { return; }
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawPressureChart, 250);
+    });
+  </script>
+
+  <!-- Word count (Worksheet H3). Counts the main article (headings, text, Table 1,
+       captions and citations) and the abstract separately. The chart's own labels
+       and the "Back to top" links are not counted. -->
+  <script>
+    function countWords(el) {
+      if (!el) { return 0; }
+      var copy = el.cloneNode(true);
+      var skip = copy.querySelectorAll(".no-count, .back-top");
+      for (var i = 0; i < skip.length; i++) {
+        skip[i].parentNode.removeChild(skip[i]);
+      }
+      var text = copy.textContent || copy.innerText || "";
+      var parts = text.replace(/^\s+|\s+$/g, "").split(/\s+/);
+      var count = 0;
+      for (var j = 0; j < parts.length; j++) {
+        if (/[A-Za-z0-9]/.test(parts[j])) { count++; }
+      }
+      return count;
+    }
+
+    try {
+      var articleWords = countWords(document.querySelector("article"));
+      var abstractWords = countWords(document.querySelector("#abstract .abstract"));
+      document.getElementById("wordcount").innerHTML =
+        "Word count: main article " + articleWords + " words (limit 800&ndash;1,000) &middot; abstract " +
+        abstractWords + " words (limit 150)";
+    } catch (e) {
+      document.getElementById("wordcount").style.display = "none";
+    }
   </script>
 
 </body>
